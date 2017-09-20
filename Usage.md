@@ -45,8 +45,7 @@ public class ThreeGroupOneChildItemAdapter extends ExpandableListAdapter<ThreeGr
 }
 ```
 
-As a good advice, we slightly adapt the constructor of `ThreeGroupOneChildItemAdapter` such that we just have to pass the list of group items later on. Therefore, we create our preferred group item adapter inside the constructor. Here, we use the [`ThreeLineImageGroupItemAdapter`]((https://github.com/Stevemaster92/LineImageListItems/blob/master/lili/src/main/java/at/haselwanter/android/lili/adapters/ThreeLineImageGroupItemAdapter.java)) which is passed to the parent adapter via `super()`.
-For the child items, we simply use the `OneLineImageItemAdapter`.
+As a good advice, we slightly adapt the constructor of `ThreeGroupOneChildItemAdapter` such that we just have to pass the list of group items later on. Therefore, we create our preferred group item adapter inside the constructor. Here, we use the [`ThreeLineImageGroupItemAdapter`]((https://github.com/Stevemaster92/LineImageListItems/blob/master/lili/src/main/java/at/haselwanter/android/lili/adapters/ThreeLineImageGroupItemAdapter.java)) which is passed to the parent adapter via `super()`; for the child items, we use the `OneLineImageItemAdapter`.
 
 Additionally, each `ExpandableListAdapter` uses a `ListFragment.OnListItemActionListener` which triggers events when interacting with the child list items. This action listener can be omitted (by passing `null` as `childListener` argument) if no action should be performed at all.
 
