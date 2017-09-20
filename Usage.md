@@ -4,7 +4,7 @@ At the end of this section, we want to show
  2. an expandable list containing group items with three lines of text (+image) and child items with one line of text (+image)
 
 ## Models
-We start by creating a model class `OneLineDummy` extending the `OneLineImageItem` for the list view containing just items with only one line of text (+image).
+We start by creating a model class `OneLineDummy` extending the `OneLineImageItem` for the list containing just items with only one line of text (+image).
 
 ```java
 public class OneLineDummy extends OneLineImageItem {
