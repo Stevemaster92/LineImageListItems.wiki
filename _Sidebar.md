@@ -1,5 +1,5 @@
 - [Home](home)
 - [Components](components)
-  - [Adapters](components/adapters)
-  - [Fragments](components/fragments)
-  - [Models](components/models)
+  - [Adapters](adapters)
+  - [Fragments](fragments)
+  - [Models](models)
