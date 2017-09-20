@@ -76,7 +76,7 @@ public class OneItemFragment extends ListFragment<OneLineDummy> {
 
     @Override
     protected void onNoDataLoaded() {
-
+        // Here, a useful error message should be displayed indicating something went wrong.
     }
 }
 ```
