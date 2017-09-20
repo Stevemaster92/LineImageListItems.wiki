@@ -14,7 +14,7 @@ public class OneLineDummy extends OneLineImageItem {
 }
 ```
 
-For the expandable list, we add a `ThreeGroupOneChildItem` extending the `ThreeLineImageGroupItem` class and pass to it our `OneLineDummy` which we created previously.
+For the expandable list, we add a group item `ThreeGroupOneChildItem` extending the `ThreeLineImageGroupItem` class and pass to it our `OneLineDummy` as child item object which we created previously.
 
 ```java
 public class ThreeGroupOneChildItem extends ThreeLineImageGroupItem<OneLineDummy> {
@@ -27,5 +27,26 @@ public class ThreeGroupOneChildItem extends ThreeLineImageGroupItem<OneLineDummy
 As we only consider to have fixed item IDs, images, and texts for each line in this example, we just create the default constructors for both models and call `super()` inside.
 
 ## Adapters
+For the first list, we can use the [`OneLineImageItemAdapter`](https://github.com/Stevemaster92/LineImageListItems/blob/master/lili/src/main/java/at/haselwanter/android/lili/adapters/OneLineImageItemAdapter.java) already provided by the library.
+The expandable list requires an `ExpandableListAdapter`. Therefore, we create our `ThreeGroupOneChildItemAdapter` from the `ExpandableListAdapter` and pass to it both model classes which we want to see in the list later on. Note, the first parameter of `ExpandableListAdapter<G, C>` indicates the group item object and the second the child item object.
+
+```java
+public class ThreeGroupOneChildItemAdapter extends ExpandableListAdapter<ThreeGroupOneChildItem, OneLineDummy> {
+    public ThreeGroupOneChildItemAdapter(Context context, List<ThreeGroupOneChildItem> groups,
+                                         ListFragment.OnListItemActionListener childListener) {
+        super(context, new ThreeLineImageGroupItemAdapter<>(context, groups), childListener);
+    }
+
+    @Override
+    protected ListAdapter<OneLineDummy> getChildAdapter(Context context, List<OneLineDummy> children) {
+        return new OneLineImageItemAdapter<>(context, children);
+    }
+}
+```
+
+As a good advice, we slightly adapt the constructor of `ThreeGroupOneChildItemAdapter` such that we just have to pass the list of group items later on. Therefore, we create our preferred group item adapter inside the constructor. Here, we use the [`ThreeLineImageGroupItemAdapter`]((https://github.com/Stevemaster92/LineImageListItems/blob/master/lili/src/main/java/at/haselwanter/android/lili/adapters/ThreeLineImageGroupItemAdapter.java)) which is passed to the parent adapter via `super()`.
+For the child items, we simply use the `OneLineImageItemAdapter`.
+
+Additionally, each `ExpandableListAdapter` uses a `ListFragment.OnListItemActionListener` which triggers events when interacting with the child list items. This action listener can be omitted (by passing `null` to `childListener` argument) if no action is needed.
 
 ## Fragments
