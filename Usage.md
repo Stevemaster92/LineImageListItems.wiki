@@ -50,3 +50,35 @@ For the child items, we simply use the `OneLineImageItemAdapter`.
 Additionally, each `ExpandableListAdapter` uses a `ListFragment.OnListItemActionListener` which triggers events when interacting with the child list items. This action listener can be omitted (by passing `null` as `childListener` argument) if no action should be performed at all.
 
 ## Fragments
+As we want to show a list containing `OneDummy` items, we create a new fragment (`OneItemFragment`) which extends the `ListFragment<OneLineDummy>`. 
+
+```java
+public class OneItemFragment extends ListFragment<OneLineDummy> {
+    @Override
+    public String getFragmentTag() {
+        return "one_item_fragment";
+    }
+
+    @Override
+    protected ListAdapter<OneLineDummy> getAdapter() {
+        return new OneLineImageItemAdapter<>(getContext(), list);
+    }
+
+    @Override
+    protected List<OneLineDummy> loadData() {
+        List<OneLineDummy> list = new ArrayList<>();
+
+        for (int i = 0; i < MainActivity.NUMBER_OF_ITEMS; i++)
+            list.add(new OneLineDummy());
+
+        return list;
+    }
+
+    @Override
+    protected void onNoDataLoaded() {
+
+    }
+}
+```
+
+Our list adapter is the `OneLineImageItemAdapter` returned by `getAdapter()`. It uses the `list` inherited from `ListFragment`. In this example, we just return a static list of ten `OneLineDummy` items in `loadData()`. But, the list items can be loaded from another source (e.g. database, file, network). `onNoDataLoaded()` is left empty as there is no error message to display.
