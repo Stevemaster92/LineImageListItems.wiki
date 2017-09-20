@@ -140,3 +140,5 @@ public <T extends OneLineImageItem> void onListItemSelected(int position, T item
     Toast.makeText(this, item + " @ " + position, Toast.LENGTH_SHORT).show();
 }
 ```
+![OneLineImageItems](https://github.com/Stevemaster92/LineImageListItems/blob/master/screenshots/one_line_items.png)
+![ThreeGroupOneChildItems](https://github.com/Stevemaster92/LineImageListItems/blob/master/screenshots/three_group_one_child_items.png)
