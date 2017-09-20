@@ -87,7 +87,7 @@ But, the list items can be loaded from another source as well (e.g. database, fi
 `onNoDataLoaded()` is left empty as there is no error message to display.
 
 Similarly, the fragment for an expandable list is created.
-Instead of using `getAdapter()` to retrieve the correct list adapter, we use `getExpandableAdapter()` and return our `ThreeGroupOneChildItemAdapter` and pass the fragment's `list` and `listener` to it.
+Instead of using `getAdapter()` to retrieve the correct list adapter, we use `getExpandableAdapter()` returning our `ThreeGroupOneChildItemAdapter` and pass the fragment's `list` and `listener` to it.
 
 ```java
 public class ThreeOneItemFragment extends ExpandableListFragment<ThreeGroupOneChildItem, OneLineDummy> {
