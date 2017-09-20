@@ -68,7 +68,7 @@ public class OneItemFragment extends ListFragment<OneLineDummy> {
     protected List<OneLineDummy> loadData() {
         List<OneLineDummy> list = new ArrayList<>();
 
-        for (int i = 0; i < MainActivity.NUMBER_OF_ITEMS; i++)
+        for (int i = 0; i < 10; i++)
             list.add(new OneLineDummy());
 
         return list;
@@ -81,4 +81,62 @@ public class OneItemFragment extends ListFragment<OneLineDummy> {
 }
 ```
 
-Our list adapter is the `OneLineImageItemAdapter` returned by `getAdapter()` which uses the `list` inherited from `ListFragment`. In this example, we just return a static list of ten `OneLineDummy` items in `loadData()`. But, the list items can be loaded from another source as well (e.g. database, file, network). `onNoDataLoaded()` is left empty as there is no error message to display.
+Our list adapter is the `OneLineImageItemAdapter` returned by `getAdapter()` which uses the `list` inherited from `ListFragment`.
+In this example, we just return a static list of ten `OneLineDummy` items in `loadData()`.
+But, the list items can be loaded from another source as well (e.g. database, file, network).
+`onNoDataLoaded()` is left empty as there is no error message to display.
+
+Similarly, the fragment for an expandable list is created.
+Instead of using `getAdapter()` to retrieve the correct list adapter, we use `getExpandableAdapter()` and return our `ThreeGroupOneChildItemAdapter` and pass the fragment's `list` and `listener` to it.
+
+```java
+public class ThreeOneItemFragment extends ExpandableListFragment<ThreeGroupOneChildItem, OneLineDummy> {
+    @Override
+    public String getFragmentTag() {
+        return "three_one_item_fragment";
+    }
+
+    @Override
+    protected ExpandableListAdapter<ThreeGroupOneChildItem, OneLineDummy> getExpandableAdapter() {
+        return new ThreeGroupOneChildItemAdapter(getContext(), list, listener);
+    }
+
+    @Override
+    protected List<ThreeGroupOneChildItem> loadData() {
+        List<ThreeGroupOneChildItem> groups = new ArrayList<>();
+        List<OneLineDummy> children = new ArrayList<>();
+
+        for (int i = 0; i < 5; i++)
+            children.add(new OneLineDummy());
+        for (int i = 0; i < 10; i++)
+            groups.add(new ThreeGroupOneChildItem(children));
+
+        return groups;
+    }
+
+    @Override
+    protected void onNoDataLoaded() {
+
+    }
+}
+```
+
+In `loadData()`, we first initialize a list of five child items that we pass to each of the ten group items and return the list of group items.
+
+In our `Activity`, we create both list fragments as follows and also set the `ListFragment.OnListItemActionListener` for each one.
+
+```java
+ListFragment lf1 = new OneItemFragment();
+lf1.setOnListItemActionListener(this);
+ListFragment lf2 = new ThreeOneItemFragment();
+lf2.setOnListItemActionListener(this);
+```
+
+The last step is implementing `onListItemSelected()` in our `Activity`. Here, the item ID as well as the item's position in the list is output in a `Toast`.
+
+```java
+@Override
+public <T extends OneLineImageItem> void onListItemSelected(int position, T item) {
+    Toast.makeText(this, item + " @ " + position, Toast.LENGTH_SHORT).show();
+}
+```
