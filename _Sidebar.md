@@ -4,6 +4,3 @@
   - [Fragments](fragments)
   - [Models](models)
 - [Usage](usage)
-  - [Adapters](usage-adapters)
-  - [Fragments](usage-fragments)
-  - [Models](usage-models)
