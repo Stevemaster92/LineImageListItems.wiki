@@ -81,4 +81,4 @@ public class OneItemFragment extends ListFragment<OneLineDummy> {
 }
 ```
 
-Our list adapter is the `OneLineImageItemAdapter` returned by `getAdapter()` which uses the `list` inherited from `ListFragment`. In this example, we just return a static list of ten `OneLineDummy` items in `loadData()`. But, the list items can be loaded from another source (e.g. database, file, network). `onNoDataLoaded()` is left empty as there is no error message to display.
+Our list adapter is the `OneLineImageItemAdapter` returned by `getAdapter()` which uses the `list` inherited from `ListFragment`. In this example, we just return a static list of ten `OneLineDummy` items in `loadData()`. But, the list items can be loaded from another source as well (e.g. database, file, network). `onNoDataLoaded()` is left empty as there is no error message to display.
