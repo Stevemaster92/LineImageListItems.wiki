@@ -29,7 +29,7 @@ As we only consider to have fixed item IDs, images, and texts for each line in t
 ## Adapters
 For the first list, we can use the [`OneLineImageItemAdapter`](https://github.com/Stevemaster92/LineImageListItems/blob/master/lili/src/main/java/at/haselwanter/android/lili/adapters/OneLineImageItemAdapter.java) already provided by the library.
 
-However, the expandable list  requires an `ExpandableListAdapter`. Therefore, we extend our `ThreeGroupOneChildItemAdapter` class from the `ExpandableListAdapter` and pass to it both model classes which we want to see in the list later on. Note, the first parameter of `ExpandableListAdapter` indicates the group item object and the second the child item object.
+However, the expandable list  requires an `ExpandableListAdapter`. Therefore, we extend our `ThreeGroupOneChildItemAdapter` class from the `ExpandableListAdapter` and pass to it both models which we want to see in the list later on. Note, the first parameter of `ExpandableListAdapter` indicates the group item object and the second the child item object.
 
 ```java
 public class ThreeGroupOneChildItemAdapter extends ExpandableListAdapter<ThreeGroupOneChildItem, OneLineDummy> {
