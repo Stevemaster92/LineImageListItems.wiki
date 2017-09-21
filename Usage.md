@@ -143,5 +143,5 @@ public <T extends OneLineImageItem> void onListItemSelected(int position, T item
 
 At the end, the result looks like as follows.
 
-<img alt="OneLineImageItems" src="https://github.com/Stevemaster92/LineImageListItems/blob/master/screenshots/one_line_items.png">
-<img alt="ThreeGroupOneChildItems" src="https://github.com/Stevemaster92/LineImageListItems/blob/master/screenshots/three_group_one_child_items.png">
+![alt text](https://github.com/Stevemaster92/LineImageListItems/blob/master/screenshots/one_line_items.png "OneLineImageItems")
+![alt text](https://github.com/Stevemaster92/LineImageListItems/blob/master/screenshots/three_group_one_child_items.png "ThreeGroupOneChildItems")
