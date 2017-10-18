@@ -24,3 +24,36 @@ public class OneGroupOneChildItemAdapter extends ExpandableListAdapter<OneGroupO
 ```
 
 Additionally, each `ExpandableListAdapter` uses a `ListFragment.OnListItemActionListener` which triggers events when interacting with the child list items. This action listener can be omitted (by passing `null`) if no action should be performed at all.
+
+## ViewHolder
+As already mentioned above, each adapter class follows the `ViewHolder` pattern. One simply implements/overrides `prepareViewHolder()` and `populateView()` for initializing the `ViewHolder` and the view of each list item.
+In `prepareViewHolder()`, we store the `ViewHolder` object in the tag of the list item's view which we access in `populateView()` in the next step. Since we also get the current list item by calling `getItem()` we can initialize each view held by our `ViewHolder`.
+
+```java
+@Override
+protected void prepareViewHolder(View v) {
+    v.setTag(new ViewHolder(v));
+}
+
+@Override
+protected void populateView(View v, int position) {
+    ViewHolder holder = (ViewHolder) v.getTag();
+    T item = getItem(position);
+
+    // Initialize views held by 'holder'.
+    holder.firstLine.setText(item.getFirstLine());
+    holder.image.setImageResource(item.getDrawableRes());
+}
+
+protected static class ViewHolder {
+    public TextView firstLine;
+    public ImageView image;
+
+    public ViewHolder(View itemView) {
+        firstLine = (TextView) itemView.findViewById(R.id.first_line);
+        image = (ImageView) itemView.findViewById(R.id.image);
+    }
+}
+```
+
+The advantage of this approach is, when extending the adapter's functionalities, one can easily inherit the attributes from the parent's `ViewHolder` as the class is visible to its child classes.
