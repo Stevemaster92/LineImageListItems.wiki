@@ -23,4 +23,4 @@ public class OneGroupOneChildItemAdapter extends ExpandableListAdapter<OneGroupO
 }
 ```
 
-Additionally, each `ExpandableListAdapter` uses a `ListFragment.OnListItemActionListener` which triggers events when interacting with the child list items. This action listener can be omitted (by passing `null` as `childListener` argument) if no action should be performed at all.
+Additionally, each `ExpandableListAdapter` uses a `ListFragment.OnListItemActionListener` which triggers events when interacting with the child list items. This action listener can be omitted (by passing `null`) if no action should be performed at all.
