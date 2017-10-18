@@ -24,7 +24,7 @@ public class ThreeGroupOneChildItem extends ThreeLineImageGroupItem<OneLineDummy
 }
 ```
 
-As we only consider to have fixed item IDs, images, and texts for each line in this example, we just create the default constructors for both models and call `super()` inside.
+As we only consider to have fixed item IDs, images, and texts for each line, we just create the default constructors for both models and call `super()` inside.
 
 ## Adapters
 For the first list, we can use the [`OneLineImageItemAdapter`](https://github.com/Stevemaster92/LineImageListItems/blob/master/lili/src/main/java/at/haselwanter/android/lili/adapters/OneLineImageItemAdapter.java) already provided by the library.
