@@ -56,4 +56,4 @@ protected static class ViewHolder {
 }
 ```
 
-The advantage of this approach is, when extending the adapter's functionalities, one can easily inherit the attributes from the parent's `ViewHolder` as the class is visible to its child classes.
+The advantage of this approach is, when extending the adapter's functionalities, one can easily inherit and reuse the attributes from the parent's `ViewHolder` as the class is visible to all its child classes.
